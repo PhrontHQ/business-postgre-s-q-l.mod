@@ -12,7 +12,7 @@
                         "converter": {"@": "workflowsConverter"}
                     },
                     "processes": {
-                        "<->":"processeIds",
+                        "<->":"processIds",
                         "converter": {"@": "processesConverter"}
                     },
                     "collaborations": {

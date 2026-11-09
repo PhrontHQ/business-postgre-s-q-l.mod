@@ -6,10 +6,6 @@
             "rawDataPrimaryKeys":["id"],
             "objectMapping": {
                 "rules": {
-                    "owner": {
-                        "<->": "ownerId",
-                        "converter": {"@": "ownerConverter"}
-                    },
                     "careerStatement": {"<->": "careerStatement"},
                     "employmentHistory": {
                         "<->": "id",
@@ -31,14 +27,6 @@
                     "preferredFutureJobs": {
                         "<->": "preferredFutureJobIds",
                         "converter": {"@": "preferredFutureJobsConverter"}
-                    },
-                    "url": {
-                        "<->": "url",
-                        "converter": {"@": "urlConverter"}
-                    },
-                    "hostingOrganization": {
-                        "<->": "hostingOrganizationId",
-                        "converter": {"@": "hostingOrganizationConverter"}
                     }
 
 
@@ -56,13 +44,6 @@
 
     "ProfessionalProfileDescriptor": {
         "object": "business.mod/data/model/party/profile/professional-profile.mjson"
-    },
-
-    "ownerConverter": {
-        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
-        "values": {
-            "convertExpression": "id == $"
-        }
     },
 
     "employmentHistoryConverter": {
@@ -97,17 +78,6 @@
         "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
         "values": {
             "convertExpression": "$.has(id)"
-        }
-    },
-
-    "urlConverter": {
-        "prototype": "mod/core/converter/string-to-u-r-l-converter"
-    },
-
-    "hostingOrganizationConverter": {
-        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
-        "values": {
-            "convertExpression": "id == $"
         }
     }
     

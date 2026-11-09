@@ -61,7 +61,7 @@
                 }
             },
             "requisitePropertyNames": [
-                "employmentType","employmentPosition","employee","calendars"
+                "employmentType","employmentPosition","employee"
             ]
         }
     },

@@ -3,6 +3,7 @@
         "prototype": "mod/data/service/expression-data-mapping",
         "values": {
             "objectDescriptor": {"@": "MontageDescriptor"},
+            "rawDataPrimaryKeys":["id"],
             "objectMapping": {
                 "rules": {
                     "identifier": {"<->": "identifier"}

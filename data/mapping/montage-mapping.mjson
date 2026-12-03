@@ -6,11 +6,15 @@
             "rawDataPrimaryKeys":["id"],
             "objectMapping": {
                 "rules": {
-                    "identifier": {"<->": "identifier"}
+                    "identifier": {"<->": "identifier"},
+                    "uniqueId": {"<->": "id"}
                 }
             },
             "rawDataMapping": {
                 "rules": {
+                    "objectDescriptorId": {
+                        "<-": "objectDescriptor.uniqueId"
+                    }
                 }
             }
         }

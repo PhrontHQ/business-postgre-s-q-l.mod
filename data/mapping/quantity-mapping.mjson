@@ -32,7 +32,7 @@
         }
     },
     "QuantityDescriptor": {
-        "object": "business.mod/data/model/quantity.mjson"
+        "object": "mod/data/model/quantity.mjson"
     },
     "unitConverter": {
         "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",

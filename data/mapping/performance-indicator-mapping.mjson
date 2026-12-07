@@ -51,7 +51,7 @@
         }
     },
     "PerformanceIndicatorDescriptor": {
-        "object": "business.mod/data/model/performance-indicator.mjson"
+        "object": "mod/data/model/performance-indicator.mjson"
     },
     "quantityTypeConverter": {
         "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
@@ -76,6 +76,13 @@
     "performanceTargetConverter": {
         "prototype": "mod/data/converter/raw-embedded-value-to-object-converter"
     },
+    "successCriteriaConverter": {
+        "prototype": "mod/data/converter/raw-embedded-value-to-object-converter"
+    },
+    "warningCriteriaConverter": {
+        "prototype": "mod/data/converter/raw-embedded-value-to-object-converter"
+    },
+
     "partyPerformanceIndicatorsConverter": {
         "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
         "values": {

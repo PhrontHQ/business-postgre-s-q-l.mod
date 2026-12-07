@@ -25,7 +25,7 @@
         }
     },
     "QuantityBaseExponentDescriptor": {
-        "object": "business.mod/data/model/quantity-base-exponent.mjson"
+        "object": "mod/data/model/quantity-base-exponent.mjson"
     },
     "derivedQuantityTypeConverter": {
         "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",

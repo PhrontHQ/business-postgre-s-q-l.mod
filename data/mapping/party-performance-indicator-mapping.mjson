@@ -38,7 +38,7 @@
         }
     },
     "PartyPerformanceIndicatorDescriptor": {
-        "object": "business.mod/data/model/party/party-performance-indicator.mjson"
+        "object": "mod/data/model/party/party-performance-indicator.mjson"
     },
     "partyConverter": {
         "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",

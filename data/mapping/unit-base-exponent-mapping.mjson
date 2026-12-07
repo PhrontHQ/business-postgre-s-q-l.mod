@@ -25,7 +25,7 @@
         }
     },
     "UnitBaseExponentDescriptor": {
-        "object": "business.mod/data/model/unity-base-exponent.mjson"
+        "object": "mod/data/model/unit-base-exponent.mjson"
     },
     "unitConverter": {
         "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",

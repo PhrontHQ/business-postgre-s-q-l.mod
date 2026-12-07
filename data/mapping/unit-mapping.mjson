@@ -25,7 +25,7 @@
         }
     },
     "UnityDescriptor": {
-        "object": "business.mod/data/model/unit.mjson"
+        "object": "mod/data/model/unit.mjson"
     },
     "baseQuantityExponentsConverter": {
         "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",

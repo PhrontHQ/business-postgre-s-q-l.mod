@@ -1,0 +1,42 @@
+{
+    "root": {
+        "prototype": "mod/data/service/expression-data-mapping",
+        "values": {
+            "objectDescriptor": {"@": "QuantityBaseExponentDescriptor"},
+            "rawDataPrimaryKeys":["id"],
+            "objectMapping": {
+                "rules": {
+                    "derivedQuantityType": {"<->": "derivedQuantityTypeId",
+                        "converter": {"@": "derivedQuantityTypeConverter"}
+                    },
+                    "baseQuantityType": {"<->": "baseQuantityTypeTypeId",
+                        "converter": {"@": "baseQuantityTypeConverter"}
+                    },
+                    "exponent": {"<->": "exponent"}
+               }
+            },
+            "rawDataMapping": {
+                "rules": {
+                }
+            },
+            "requisitePropertyNames": [
+                "existenceTimeRange"
+            ]
+        }
+    },
+    "QuantityBaseExponentDescriptor": {
+        "object": "business.mod/data/model/quantity-base-exponent.mjson"
+    },
+    "derivedQuantityTypeConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+            "convertExpression": "id == $"
+        }
+    },
+    "baseQuantityTypeConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+            "convertExpression": "id == $"
+        }
+    }
+}

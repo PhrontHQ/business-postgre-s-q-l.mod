@@ -1,0 +1,64 @@
+{
+    "root": {
+        "prototype": "mod/data/service/expression-data-mapping",
+        "values": {
+            "objectDescriptor": {"@": "PartyPerformanceIndicatorDescriptor"},
+            "rawDataPrimaryKeys":["id"],
+            "objectMapping": {
+                "rules": {
+                    "party": {"<->": "partyId",
+                        "converter": {"@": "partyConverter"}
+                    },
+                    "performanceIndicator": {"<->": "performanceIndicatorId",
+                        "converter": {"@": "performanceIndicatorConverter"}
+                    },
+                    "order": {"<->": "order"},
+                    "isHidden": {"<->": "isHidden"},
+                    "performanceTarget": {
+                        "<->": "performanceTarget",
+                        "converter": {"@": "performanceTargetConverter"}
+                    },
+                    "successCriteria": {
+                        "<->": "successCriteria",
+                        "converter": {"@": "successCriteriaConverter"}
+                    },
+                    "warningCriteria": {
+                        "<->": "successCriteria",
+                        "converter": {"@": "warningCriteriaConverter"}
+                    }
+               }
+            },
+            "rawDataMapping": {
+                "rules": {
+                }
+            },
+            "requisitePropertyNames": [
+                "existenceTimeRange"
+            ]
+        }
+    },
+    "PartyPerformanceIndicatorDescriptor": {
+        "object": "business.mod/data/model/party/party-performance-indicator.mjson"
+    },
+    "partyConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+        }
+    },
+    "performanceIndicatorConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+            "convertExpression": "id == $"
+        }
+    },
+    "performanceTargetConverter": {
+        "prototype": "mod/data/converter/raw-embedded-value-to-object-converter"
+    },
+    "successCriteriaConverter": {
+        "prototype": "mod/data/converter/raw-embedded-value-to-object-converter"
+    },
+
+    "warningCriteriaConverter": {
+        "prototype": "mod/data/converter/raw-embedded-value-to-object-converter"
+    }
+}

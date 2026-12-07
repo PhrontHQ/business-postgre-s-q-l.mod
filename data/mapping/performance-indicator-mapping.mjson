@@ -1,0 +1,92 @@
+{
+    "root": {
+        "prototype": "mod/data/service/expression-data-mapping",
+        "values": {
+            "objectDescriptor": {"@": "PerformanceIndicatorDescriptor"},
+            "rawDataPrimaryKeys":["id"],
+            "objectMapping": {
+                "rules": {
+                    "name": {"<->": "name"},
+                    "quantityType": {"<->": "quantityTypeId",
+                        "converter": {"@": "quantityTypeConverter"}
+                    },
+                    "ownSupportedUnits": {"<->": "ownSupportedUnitIds",
+                        "converter": {"@": "ownSupportedUnitsConverter"}
+                    },
+                    "ownVariables": {"<->": "ownVariableIds",
+                        "converter": {"@": "ownVariablesConverter"}
+                    },
+                    "formula": {"<->": "formula"},
+                    "variableMapping": {
+                        "<->": "variableMapping",
+                        "converter": {"@": "variableMappingConverter"}
+                    },
+                    "performanceTarget": {
+                        "<->": "performanceTarget",
+                        "converter": {"@": "performanceTargetConverter"}
+                    },
+                    "successCriteria": {
+                        "<->": "successCriteria",
+                        "converter": {"@": "successCriteriaConverter"}
+                    },
+                    "warningCriteria": {
+                        "<->": "warningCriteria",
+                        "converter": {"@": "warningCriteriaConverter"}
+                    },
+                    "partyPerformanceIndicators": {"<->": "id",
+                        "converter": {"@": "partyPerformanceIndicatorsConverter"}
+                    },
+                    "measurements": {"<->": "id",
+                        "converter": {"@": "measurementsConverter"}
+                    }
+               }
+            },
+            "rawDataMapping": {
+                "rules": {
+                }
+            },
+            "requisitePropertyNames": [
+                "existenceTimeRange"
+            ]
+        }
+    },
+    "PerformanceIndicatorDescriptor": {
+        "object": "business.mod/data/model/performance-indicator.mjson"
+    },
+    "quantityTypeConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+        }
+    },
+    "ownSupportedUnitsConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+            "convertExpression": "$.has(id)"
+        }
+    },
+    "ownVariablesConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+            "convertExpression": "$.has(id)"
+        }
+    },
+    "variableMappingConverter": {
+        "prototype": "mod/data/converter/raw-embedded-value-to-object-converter"
+    },
+    "performanceTargetConverter": {
+        "prototype": "mod/data/converter/raw-embedded-value-to-object-converter"
+    },
+    "partyPerformanceIndicatorsConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+            "convertExpression": "performanceIndicatorId == $"
+        }
+    },
+    "measurementsConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+            "convertExpression": "performanceIndicatorId == $"
+        }
+    }
+    
+}

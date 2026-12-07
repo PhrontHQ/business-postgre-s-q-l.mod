@@ -1,0 +1,55 @@
+{
+    "root": {
+        "prototype": "mod/data/service/expression-data-mapping",
+        "values": {
+            "objectDescriptor": {"@": "QuantityDescriptor"},
+            "rawDataPrimaryKeys":["id"],
+            "objectMapping": {
+                "rules": {
+                    "name": {"<->": "name"},
+                    "value": {"<->": "value"},
+                    "unit": {"<->": "unitId",
+                        "converter": {"@": "unitConverter"}
+                    },
+                    "ownPossibleUnits": {"<->": "ownPossibleUnitIds",
+                        "converter": {"@": "ownPossibleUnitsConverter"}
+                    },
+                    "isIntegerQuantity": {"<->": "isIntegerQuantity"},
+                    "isDifference": {"<->": "isDifference"},
+                    "baseQuantityExponents": {"<->": "baseQuantityExponentIds",
+                        "converter": {"@": "baseQuantityExponentsConverter"}
+                    },
+                    "canonicalValue": {"<->": "canonicalValue"}
+               }
+            },
+            "rawDataMapping": {
+                "rules": {
+                }
+            },
+            "requisitePropertyNames": [
+                "existenceTimeRange"
+            ]
+        }
+    },
+    "QuantityDescriptor": {
+        "object": "business.mod/data/model/quantity.mjson"
+    },
+    "unitConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+            "convertExpression": "id == $"
+        }
+    },
+    "ownPossibleUnitsConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+            "convertExpression": "$.has(id)"
+        }
+    },
+    "baseQuantityExponentsConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+            "convertExpression": "derivedQuantityTypeId == $"
+        }
+    }
+}

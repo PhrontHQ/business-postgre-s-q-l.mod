@@ -1,0 +1,42 @@
+{
+    "root": {
+        "prototype": "mod/data/service/expression-data-mapping",
+        "values": {
+            "objectDescriptor": {"@": "UnitBaseExponentDescriptor"},
+            "rawDataPrimaryKeys":["id"],
+            "objectMapping": {
+                "rules": {
+                    "unit": {"<->": "unitId",
+                        "converter": {"@": "unitConverter"}
+                    },
+                    "baseQuantityType": {"<->": "baseQuantityTypeTypeId",
+                        "converter": {"@": "baseQuantityTypeConverter"}
+                    },
+                    "exponent": {"<->": "exponent"}
+               }
+            },
+            "rawDataMapping": {
+                "rules": {
+                }
+            },
+            "requisitePropertyNames": [
+                "existenceTimeRange"
+            ]
+        }
+    },
+    "UnitBaseExponentDescriptor": {
+        "object": "business.mod/data/model/unity-base-exponent.mjson"
+    },
+    "unitConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+            "convertExpression": "id == $"
+        }
+    },
+    "baseQuantityTypeConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+            "convertExpression": "id == $"
+        }
+    }
+}

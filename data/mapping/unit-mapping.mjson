@@ -1,0 +1,36 @@
+{
+    "root": {
+        "prototype": "mod/data/service/expression-data-mapping",
+        "values": {
+            "objectDescriptor": {"@": "UnityDescriptor"},
+            "rawDataPrimaryKeys":["id"],
+            "objectMapping": {
+                "rules": {
+                    "name": {"<->": "name"},
+                    "symbol": {"<->": "symbol"},
+                    "conversionFactor": {"<->": "conversionFactor"},
+                    "conversionOffset": {"<->": "conversionOffset"},
+                    "baseQuantityExponents": {"<->": "id",
+                        "converter": {"@": "baseQuantityExponentsConverter"}
+                    }
+               }
+            },
+            "rawDataMapping": {
+                "rules": {
+                }
+            },
+            "requisitePropertyNames": [
+                "existenceTimeRange"
+            ]
+        }
+    },
+    "UnityDescriptor": {
+        "object": "business.mod/data/model/unit.mjson"
+    },
+    "baseQuantityExponentsConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+            "convertExpression": "unitId == $"
+        }
+    }
+}

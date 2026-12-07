@@ -127,7 +127,19 @@
             {"@": "UserPoolMapping"},
             {"@": "AppClientMapping"},
             {"@": "WebSocketSessionMapping"},
-            {"@": "WebSocketSessionConnectionMapping"}
+            {"@": "WebSocketSessionConnectionMapping"},
+
+            {"@": "PerformanceIndicatorDescriptorMapping"},
+            {"@": "PartyPerformanceIndicatorDescriptorMapping"},
+            {"@": "PartyPerformanceIndicatorMeasurementDescriptorMapping"},
+
+            {"@": "PillarDescriptorMapping"},
+
+            {"@": "QuantityDescriptorMapping"},
+            {"@": "QuantityBaseExponentDescriptorMapping"},
+            {"@": "UnitDescriptorMapping"},
+            {"@": "UnitBaseExponentDescriptorMapping"}
+
         ]
     },
 
@@ -570,5 +582,38 @@
 
     "WebSocketSessionConnectionMapping": {
         "object": "./mapping/app/web-socket-session-connection-mapping.mjson"
+    },
+
+    "PerformanceIndicatorDescriptorMapping": {
+        "object": "./mapping/performance-indicator-mapping.mjson"
+    },
+
+    "PartyPerformanceIndicatorDescriptorMapping": {
+        "object": "./mapping/party-performance-indicator-mapping.mjson"
+    },
+
+    "PartyPerformanceIndicatorMeasurementDescriptorMapping": {
+        "object": "./mapping/party-performance-indicator-measurement-mapping.mjson"
+    },
+
+    "PillarDescriptorMapping": {
+        "object": "./mapping/pillar-mapping.mjson"
+    },
+
+    "QuantityDescriptorMapping": {
+        "object": "./mapping/quantity-mappingg.mjson"
+    },
+
+    "QuantityBaseExponentDescriptorMapping": {
+        "object": "./mapping/quantity-base-exponent-mapping.mjson"
+    },
+
+    "UnitDescriptorMapping": {
+        "object": "./mapping/unit-mappingg.mjson"
+    },
+
+    "UnitBaseExponentDescriptorMapping": {
+        "object": "./mapping/unit-base-exponent-mapping.mjson"
     }
+
 }

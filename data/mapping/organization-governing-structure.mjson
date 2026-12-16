@@ -1,0 +1,35 @@
+{
+    "root": {
+        "prototype": "mod/data/service/expression-data-mapping",
+        "values": {
+            "objectDescriptor": {"@": "OrganizationGoverningStructureDescriptor"},
+            "rawDataPrimaryKeys":["id"],
+            "objectMapping": {
+                "rules": {
+                    "governedOrganizations": {
+                        "<->": "governedOrganizationIds",
+                        "converter": {"@": "governedOrganizationsConverter"}
+                    }
+                }
+            },
+            "rawDataMapping": {
+                "rules": {
+                }
+            },
+            "requisitePropertyNames": [
+            ]
+        }
+    },
+
+    "OrganizationGoverningStructureDescriptor": {
+        "object": "business.mod/data/model/party/organization-governing-structure.mjson"
+    },
+
+
+    "governedOrganizationsConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+            "convertExpression": "$.has(id)"
+        }
+    }
+}

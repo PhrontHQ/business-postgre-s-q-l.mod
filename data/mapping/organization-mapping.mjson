@@ -83,6 +83,10 @@
                     "userPools": {
                         "<->": "userPoolIds",
                         "converter": {"@": "userPoolsConverter"}
+                    },
+                    "governingStructures": {
+                        "<->": "governingStructureIds",
+                        "converter": {"@": "governingStructuresConverter"}
                     }
                 }
             },
@@ -219,6 +223,12 @@
         }
     },
     "userPoolsConverter": {
+        "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
+        "values": {
+            "convertExpression": "$.has(id)"
+        }
+    },
+    "governingStructuresConverter": {
         "prototype": "mod/data/converter/raw-foreign-value-to-object-converter",
         "values": {
             "convertExpression": "$.has(id)"
